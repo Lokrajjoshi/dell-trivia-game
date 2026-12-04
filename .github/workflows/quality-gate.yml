@@ -30,8 +30,13 @@ jobs:
           set -euo pipefail
           grep -q 'style.css' index.html
           grep -q 'script.js' index.html
-          grep -q 'correct.mp3' script.js
-          grep -q 'wrong.mp3' script.js
+          grep -q 'correct.mp3' index.html
+          grep -q 'wrong.mp3' index.html
+          grep -q 'correct-sound' script.js
+          grep -q 'wrong-sound' script.js
+
+      - name: Validate JavaScript syntax
+        run: node --check script.js
 
       - name: Validate HTML structure
         shell: bash
