@@ -21,7 +21,7 @@ let leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
 const puzzleGrid = document.getElementById("puzzle-grid");
 const letters = Object.keys(questions);
 letters.forEach(letter => {
-    let tile = document.createElement("div");
+    const tile = document.createElement("div");
     tile.classList.add("puzzle-tile");
     tile.textContent = letter;
     tile.addEventListener("click", () => showQuestion(letter, tile));
@@ -33,11 +33,11 @@ function showQuestion(letter, tile) {
     if (!questions[letter]) return;
 
     document.getElementById("question-text").textContent = questions[letter].question;
-    let optionsContainer = document.getElementById("options");
+    const optionsContainer = document.getElementById("options");
     optionsContainer.innerHTML = "";
 
     questions[letter].options.forEach(option => {
-        let btn = document.createElement("button");
+        const btn = document.createElement("button");
         btn.textContent = option;
         btn.onclick = () => checkAnswer(letter, option, tile, btn);
         optionsContainer.appendChild(btn);
@@ -46,8 +46,10 @@ function showQuestion(letter, tile) {
 
 // Check answer and update state
 function checkAnswer(letter, chosenOption, tile, btn) {
-    let correct = questions[letter].answer === chosenOption;
-    
+    if (!questions[letter]) return;
+
+    const correct = questions[letter].answer === chosenOption;
+
     if (correct) {
         btn.classList.add("correct");
         tile.style.animation = "correctAnswer 0.5s forwards";
@@ -59,7 +61,7 @@ function checkAnswer(letter, chosenOption, tile, btn) {
         document.getElementById("wrong-sound").play();
     }
 
-    tile.removeEventListener("click", () => showQuestion(letter, tile));
+    tile.setAttribute("aria-disabled", "true");
     delete questions[letter];
 
     setTimeout(() => {
@@ -71,7 +73,7 @@ function checkAnswer(letter, chosenOption, tile, btn) {
 
 // Display final Dell image and leaderboard
 function showFinalImage() {
-    let questionBox = document.getElementById("question-box");
+    const questionBox = document.getElementById("question-box");
     questionBox.innerHTML = `
         <h2>Game Over!</h2>
         <p>${playerName}, you got ${correctAnswers} out of ${totalQuestions} correct!</p>
@@ -85,18 +87,22 @@ function showFinalImage() {
 function updateLeaderboard(name, score) {
     leaderboard.push({ name, score });
     leaderboard.sort((a, b) => b.score - a.score);
-    leaderboard = leaderboard.slice(0, 5); // Keep top 5 scores
+    leaderboard = leaderboard.slice(0, 5);
 
     localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
 
-    let scoreList = document.getElementById("score-list");
-    scoreList.innerHTML = leaderboard.map(entry => <li>${entry.name}: ${entry.score} </li>).join("");
+    const scoreList = document.getElementById("score-list");
+    scoreList.innerHTML = leaderboard
+        .map(entry => `<li>${entry.name}: ${entry.score}</li>`)
+        .join("");
 }
 
 // Load leaderboard on page load
 document.addEventListener("DOMContentLoaded", () => {
     if (leaderboard.length > 0) {
-        let scoreList = document.getElementById("score-list");
-        scoreList.innerHTML = leaderboard.map(entry => <li>${entry.name}: ${entry.score}</li>).join("");
+        const scoreList = document.getElementById("score-list");
+        scoreList.innerHTML = leaderboard
+            .map(entry => `<li>${entry.name}: ${entry.score}</li>`)
+            .join("");
     }
 });
