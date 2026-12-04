@@ -1,5 +1,7 @@
 # Dell Trivia Game
 
+[![Quality Gate](https://github.com/Lokrajjoshi/dell-trivia-game/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/Lokrajjoshi/dell-trivia-game/actions/workflows/quality-gate.yml)
+
 An interactive browser trivia game built with vanilla HTML, CSS and JavaScript, with answer feedback, score tracking and audio cues.
 
 ## Why this project matters
@@ -62,4 +64,3 @@ Then open [http://localhost:8000](http://localhost:8000).
 - `style.css` — visual layout and responsive styling
 - `script.js` — question flow, scoring and interaction logic
 - `correct.mp3` / `wrong.mp3` — feedback audio
-
