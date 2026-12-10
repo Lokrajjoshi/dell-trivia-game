@@ -13,15 +13,15 @@
     </header>
 
     <main>
-        <div id="game-container">
-            <div id="puzzle-grid"></div>
-            <div id="question-box">
-                <p id="question-text" onclick="showQuestion()" >Click a letter to start!</p>
-                <div id="options"></div>
+        <div id="game-container" aria-label="Dell trivia game">
+            <div id="puzzle-grid" aria-label="Trivia question choices"></div>
+            <div id="question-box" aria-live="polite">
+                <p id="question-text">Choose a letter to start a question.</p>
+                <div id="options" aria-label="Answer choices"></div>
             </div>
         </div>
 
-        <div id="leaderboard">
+        <div id="leaderboard" aria-label="Leaderboard">
             <h2>Leaderboard</h2>
             <ol id="score-list"></ol>
         </div>
