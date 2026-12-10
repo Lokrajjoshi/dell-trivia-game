@@ -21,9 +21,11 @@ let leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
 const puzzleGrid = document.getElementById("puzzle-grid");
 const letters = Object.keys(questions);
 letters.forEach(letter => {
-    const tile = document.createElement("div");
+    const tile = document.createElement("button");
     tile.classList.add("puzzle-tile");
+    tile.type = "button";
     tile.textContent = letter;
+    tile.setAttribute("aria-label", `Open trivia question ${letter}`);
     tile.addEventListener("click", () => showQuestion(letter, tile));
     puzzleGrid.appendChild(tile);
 });
