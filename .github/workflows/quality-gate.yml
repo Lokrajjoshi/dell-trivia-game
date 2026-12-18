@@ -16,11 +16,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Verify required files
         shell: bash
         run: |
           set -euo pipefail
-          for file in index.html style.css script.js correct.mp3 wrong.mp3; do
+          for file in index.html style.css script.js game-logic.js package.json correct.mp3 wrong.mp3 tests/game-logic.test.js; do
             test -f "$file"
           done
 
@@ -37,6 +42,9 @@ jobs:
 
       - name: Validate JavaScript syntax
         run: node --check script.js
+
+      - name: Run automated game-logic tests
+        run: npm test
 
       - name: Validate HTML structure
         shell: bash
