@@ -40,11 +40,9 @@ const questions = {
 
 let correctAnswers = 0;
 const totalQuestions = Object.keys(questions).length;
-const enteredName = window.prompt("Enter your name:");
-const playerName =
-  typeof enteredName === "string"
-    ? enteredName.trim().slice(0, 40) || "Player"
-    : "Player";
+const playerNameInput = document.getElementById("player-name");
+const enteredName = playerNameInput?.value ?? "Player";
+const playerName = enteredName.trim().slice(0, 40) || "Player";
 const answeredQuestions = new Set();
 let leaderboard = readLeaderboard(localStorage);
 
