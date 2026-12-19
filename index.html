@@ -13,11 +13,10 @@
     </header>
 
     <main>
-        <form id="player-form" aria-label="Start Dell trivia game">
+        <div id="player-form" aria-label="Player identity">
             <label for="player-name">Player name</label>
             <input id="player-name" name="playerName" type="text" maxlength="40" autocomplete="nickname" value="Player" required>
-            <button type="button" id="start-game">Start game</button>
-        </form>
+        </div>
         <div id="game-container" aria-label="Dell trivia game">
             <div id="puzzle-grid" aria-label="Trivia question choices"></div>
             <div id="question-box" aria-live="polite">
